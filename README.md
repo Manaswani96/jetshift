@@ -82,6 +82,12 @@ python 05_confirm_kaons.py  # check the kaon result on unseen jets
 - Level C uses exact particle types from the simulation. Real detectors often cannot separate kaons from other charged hadrons.
 - One model type (XGBoost) with fixed settings.
 
+## What's next
+ 
+The first experiment is complete. Next question: **does the kaon effect survive with the particle labels a real detector can give?**
+ 
+Got an idea, a question or a third simulator? [Open an issue](https://github.com/Manaswani96/jetshift/issues) and let's collide. 💥
+
 ## Related work
 
 Simulator dependence in quark/gluon tagging is well known. This project looks at which input information carries it.
@@ -95,12 +101,3 @@ Simulator dependence in quark/gluon tagging is well known. This project looks at
 
 P. T. Komiske, E. M. Metodiev and J. Thaler, *Energy Flow Networks: Deep Sets for Particle Jets*, JHEP 01 (2019) 121, [arXiv:1810.05165](https://arxiv.org/abs/1810.05165).
 Pythia jets: [10.5281/zenodo.3164691](https://doi.org/10.5281/zenodo.3164691). Herwig jets: [10.5281/zenodo.3066475](https://doi.org/10.5281/zenodo.3066475).
-## Status
-
-🚧 In progress. The first experiment is complete. Next question: does the kaon effect survive with the particle labels a real detector can give?
-
----
-
-Made by **Mahi** (https://github.com/Manaswani96)
-
-Collaborations are open! Got an idea, a question or a third simulator? [Open an issue](../../issues) and let's collide 💥
