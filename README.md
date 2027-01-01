@@ -18,7 +18,19 @@ Each term is an AUC. `PH` means trained on Pythia, tested on Herwig.
 
 ## Results
 
-_In progress._
+Mean over 5 training seeds, 100,000 test jets per simulator (AUC).
+
+| Level | PP | PH | HP | HH | Total drop | Harder jets | Simulator habits |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| A: shape | 0.7939 | 0.7477 | 0.7844 | 0.7516 | 0.0462 | 0.0423 | 0.0039 |
+| B: + counting | 0.8699 | 0.8015 | 0.8606 | 0.8087 | 0.0683 | 0.0611 | 0.0072 |
+| C: + particle type | 0.8833 | 0.8012 | 0.8657 | 0.8179 | 0.0821 | 0.0654 | 0.0167 |
+
+- Most of the Pythia-to-Herwig drop (80-92%) is there because Herwig jets are harder to separate, not because of the training simulator.
+- The part caused by the training simulator grows with more detailed information, from 0.004 to 0.017.
+- Particle types add 0.013 AUC within Pythia, but a Pythia-trained model gains nothing from them on Herwig jets (0.8015 to 0.8012).
+
+![Accuracy against simulator habits](results/tradeoff.png)
 
 ## Run it
 
@@ -27,13 +39,15 @@ python -m pip install -r requirements.txt
 python 01_download.py    # about 400 MB from Zenodo
 python 02_features.py
 python 03_four_way.py    # writes tables and the plot to results/
+python 04_explain.py     # error bars, particle types and SHAP
 ```
 
 ## Limits
 
 - Neither simulator is nature, so a small gap means less dependence on one simulator, not correct physics.
 - The jets have no detector simulation.
-- Error bars cover retraining on different subsets, not the choice of test jets.
+- Error bars in `03_four_way.py` cover retraining only. `04_explain.py` covers the choice of test jets.
+- One model type (XGBoost) with fixed settings.
 
 ## Data
 
