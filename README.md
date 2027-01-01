@@ -95,3 +95,12 @@ Simulator dependence in quark/gluon tagging is well known. This project looks at
 
 P. T. Komiske, E. M. Metodiev and J. Thaler, *Energy Flow Networks: Deep Sets for Particle Jets*, JHEP 01 (2019) 121, [arXiv:1810.05165](https://arxiv.org/abs/1810.05165).
 Pythia jets: [10.5281/zenodo.3164691](https://doi.org/10.5281/zenodo.3164691). Herwig jets: [10.5281/zenodo.3066475](https://doi.org/10.5281/zenodo.3066475).
+## Status
+
+🚧 In progress. The first experiment is complete. Next question: does the kaon effect survive with the particle labels a real detector can give?
+
+---
+
+Made by **Mahi** (https://github.com/Manaswani96)
+
+Collaborations are open! Got an idea, a question or a third simulator? [Open an issue](../../issues) and let's collide 💥
