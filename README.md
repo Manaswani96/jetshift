@@ -32,6 +32,24 @@ Mean over 5 training seeds, 100,000 test jets per simulator (AUC).
 
 ![Accuracy against simulator habits](results/tradeoff.png)
 
+### Which particle types cause it?
+
+Adding one particle type at a time to level B, tested on Herwig jets (change in AUC, 95% bootstrap interval):
+
+| Added | Trained on Herwig | Trained on Pythia |
+| --- | --- | --- |
+| Charged kaons | +0.0007 [0.0003, 0.0010] | **-0.0039 [-0.0044, -0.0033]** |
+| Neutral kaons | +0.0005 [0.0002, 0.0008] | -0.0016 [-0.0020, -0.0012] |
+| Leptons | +0.0004 [0.0001, 0.0007] | -0.0011 [-0.0017, -0.0005] |
+| Pions | +0.0017 [0.0013, 0.0023] | +0.0007 [0.0001, 0.0013] |
+| Neutrons | +0.0028 [0.0023, 0.0032] | +0.0021 [0.0016, 0.0026] |
+| Protons | +0.0031 [0.0026, 0.0036] | +0.0027 [0.0022, 0.0032] |
+| Photons | +0.0046 [0.0039, 0.0052] | +0.0030 [0.0022, 0.0038] |
+
+Kaons help when the simulators match and hurt when they do not. The same happens from Herwig to Pythia. Photons, protons and neutrons mostly transfer.
+
+![AUC gained from each particle type](results/particle_types.png)
+
 ## Run it
 
 ```
@@ -40,6 +58,7 @@ python 01_download.py    # about 400 MB from Zenodo
 python 02_features.py
 python 03_four_way.py    # writes tables and the plot to results/
 python 04_explain.py     # error bars, particle types and SHAP
+python 05_confirm_kaons.py  # check the kaon result on unseen jets
 ```
 
 ## Limits
