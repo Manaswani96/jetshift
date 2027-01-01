@@ -50,6 +50,19 @@ Kaons help when the simulators match and hurt when they do not. The same happens
 
 ![AUC gained from each particle type](results/particle_types.png)
 
+### Confirmed on unseen jets
+
+The kaon pattern was found on the test jets above, so it was checked on a third file from each simulator (100,000 new jets each). Change in AUC when all kaon features are removed from level C:
+
+| Tested on | Matching simulator | Other simulator | Simulator habits, before and after |
+| --- | --- | --- | --- |
+| Herwig | -0.0009 [-0.0012, -0.0005] | **+0.0026 [0.0022, 0.0029]** | 0.0175 to 0.0140 |
+| Pythia | -0.0003 [-0.0006, -0.0000] | **+0.0013 [0.0010, 0.0017]** | 0.0177 to 0.0161 |
+
+Removing kaons costs under 0.001 AUC on the matching simulator and improves transfer in both directions. Kaons are only part of the cause: removing them undoes about a third (Herwig jets) or a fifth (Pythia jets) of the extra simulator dependence that particle types add over level B.
+
+![Quark-to-gluon ratio against charged kaon content](results/kaons.png)
+
 ## Run it
 
 ```
@@ -66,7 +79,17 @@ python 05_confirm_kaons.py  # check the kaon result on unseen jets
 - Neither simulator is nature, so a small gap means less dependence on one simulator, not correct physics.
 - The jets have no detector simulation.
 - Error bars in `03_four_way.py` cover retraining only. `04_explain.py` covers the choice of test jets.
+- Level C uses exact particle types from the simulation. Real detectors often cannot separate kaons from other charged hadrons.
 - One model type (XGBoost) with fixed settings.
+
+## Related work
+
+Simulator dependence in quark/gluon tagging is well known. This project looks at which input information carries it.
+
+- [Performance versus resilience in modern quark-gluon tagging](https://arxiv.org/abs/2212.10493): cross-training on Pythia and Herwig, and training on a mix of the two.
+- [The physics behind ML-based quark-gluon taggers](https://arxiv.org/abs/2507.21214): what taggers learn, with a Herwig comparison.
+- [The Pareto frontier of resilient jet tagging](https://arxiv.org/abs/2509.19431): accuracy against simulator dependence across architectures.
+- [Bridging the generator gap](https://arxiv.org/abs/2612.00181): repairing a trained tagger for the other simulator.
 
 ## Data
 
